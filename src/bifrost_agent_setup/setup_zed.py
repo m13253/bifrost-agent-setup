@@ -1,6 +1,3 @@
-# Install to ~/.config/zed/global_settings.json
-# Then, go to Zed Settings → User → AI → General → LLM Providers to configure your API key.
-#
 # Reference:
 #   https://zed.dev/docs/ai/use-api-access#openai-compatible
 #   zed://schemas/settings
@@ -13,7 +10,9 @@ import simplejson
 from . import datasheet, schema, utils
 
 
-def setup(config: schema.Config, models: schema.Models) -> pathlib.Path:
+def setup(config: schema.Config, models: schema.Models) -> None:
+    print("Setting up Zed… ", end="", flush=True)
+
     settings_path = pathlib.Path.home() / ".config" / "zed" / "global_settings.json"
     try:
         with settings_path.open("rb") as f:
@@ -47,7 +46,8 @@ def setup(config: schema.Config, models: schema.Models) -> pathlib.Path:
         )
         f.write("\n")
 
-    return settings_path
+    print(f"Wrote {settings_path}.")
+    print("Please Go to Zed Settings → User → AI → General → LLM Providers to configure your API key.", flush=True)
 
 
 def setup_model(config: schema.Config, model: schema.Model) -> dict[str, Any]:

@@ -68,9 +68,4 @@ def main(argv: list[str] | None = None) -> None:
 
     # Dispatch into the setup functions
     for agent in agents:
-        print(f"Setting up {agent}… ", end="", flush=True)
-        path = dispatch.DISPATCH_TABLE[agent](config, models)
-        if path is not None:
-            print(f"Wrote {path}.", flush=True)
-        else:
-            print(flush=True)
+        dispatch.DISPATCH_TABLE[agent](config, models)

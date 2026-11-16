@@ -1,13 +1,6 @@
-# Installation:
-# 1. Ctrl-Shift-P (Cmd-Shift-P): “Chat: Open Language Models (JSON)”, paste in the generated JSON
-# 2. Ctrl-Shift-P (Cmd-Shift-P): “Developer: Reload Window”
-# 3. Ctrl-Shift-P (Cmd-Shift-P): “Chat: Manage Language Models”
-# 4. Right click a model, and choose “Update API Key”
-#
 # Reference:
 #   https://code.visualstudio.com/docs/agent-customization/language-models#_model-configuration-reference
 
-import pathlib
 from typing import Any, cast
 
 import platformdirs
@@ -16,7 +9,9 @@ import simplejson
 from . import datasheet, schema, utils
 
 
-def setup(config: schema.Config, models: schema.Models) -> pathlib.Path:
+def setup(config: schema.Config, models: schema.Models) -> None:
+    print("Setting up Visual Studio Code… ", end="", flush=True)
+
     models_path = (
         platformdirs.user_config_path("Code", appauthor=False, roaming=True)
         / "User"
@@ -81,7 +76,12 @@ def setup(config: schema.Config, models: schema.Models) -> pathlib.Path:
         )
         f.write("\n")
 
-    return models_path
+    print(f"Wrote {models_path}.")
+    print("Please follow the following step to set up Visual Studio Code:")
+    print("1. Ctrl-Shift-P (Cmd-Shift-P): “Chat: Open Language Models (JSON)”, paste in the generated JSON")
+    print("2. Ctrl-Shift-P (Cmd-Shift-P): “Developer: Reload Window”")
+    print("3. Ctrl-Shift-P (Cmd-Shift-P): “Chat: Manage Language Models”")
+    print("4. Right click a model, and choose “Update API Key”", flush=True)
 
 
 def setup_model(

@@ -1,6 +1,3 @@
-# Install to ~/.omp/agent/models.yml
-# Then, inside oh-my-pi, type /login to configure your API key.
-#
 # Reference:
 #   https://github.com/can1357/oh-my-pi/blob/main/docs/models.md
 
@@ -13,7 +10,9 @@ import yaml
 from . import schema, setup_pi, utils
 
 
-def setup(config: schema.Config, models: schema.Models) -> pathlib.Path:
+def setup(config: schema.Config, models: schema.Models) -> None:
+    print("Setting up oh-my-pi… ", end="", flush=True)
+
     in_paths = [
         (pathlib.Path.home() / ".omp" / "agent" / "models.yml", "yaml"),
         (pathlib.Path.home() / ".omp" / "agent" / "models.yaml", "yaml"),
@@ -59,4 +58,4 @@ def setup(config: schema.Config, models: schema.Models) -> pathlib.Path:
     with utils.AtomicFile(models_path, "w") as f:
         yaml.safe_dump(providers, f)
 
-    return models_path
+    print(f"Wrote {models_path}.", flush=True)

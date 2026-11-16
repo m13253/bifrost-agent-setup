@@ -1,6 +1,3 @@
-# Install to ~/.pi/agent/models.json
-# Then, inside Pi, type /login to configure your API key.
-#
 # Reference:
 #   https://pi.dev/docs/latest/models-configuration
 
@@ -13,7 +10,9 @@ import simplejson
 from . import datasheet, schema, utils
 
 
-def setup(config: schema.Config, models: schema.Models) -> pathlib.Path:
+def setup(config: schema.Config, models: schema.Models) -> None:
+    print("Setting up Pi… ", end="", flush=True)
+
     auth_path = pathlib.Path.home() / ".pi" / "agent" / "auth.json"
     models_path = pathlib.Path.home() / ".pi" / "agent" / "models.json"
 
@@ -69,7 +68,7 @@ def setup(config: schema.Config, models: schema.Models) -> pathlib.Path:
             )
             f.write("\n")
 
-    return models_path
+    print(f"Wrote {models_path}.", flush=True)
 
 
 def setup_provider(config: schema.Config, models: schema.Models) -> dict[str, Any]:
