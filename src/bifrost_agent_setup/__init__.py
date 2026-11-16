@@ -75,7 +75,3 @@ def main(argv: list[str] | None = None) -> None:
             print(f"Wrote {path}.", flush=True)
         else:
             print(flush=True)
-
-
-if __name__ == "__main__":
-    main()

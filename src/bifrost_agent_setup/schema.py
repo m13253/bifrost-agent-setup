@@ -7,13 +7,13 @@ import dacite.data
 from . import utils
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class FallbackMetadata:
     context_length: int = 262144
     max_output_tokens: int = 65536
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class Config:
     bifrost_name: str
     bifrost_url: str
@@ -23,18 +23,18 @@ class Config:
     )
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class Models:
     data: list[Model] = dataclasses.field(default_factory=list)
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class Architecture:
     input_modalities: list[str] | None = None
     output_modalities: list[str] | None = None
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class Pricing:
     prompt: str | None = None
     completion: str | None = None
@@ -42,26 +42,26 @@ class Pricing:
     input_cache_write: str | None = None
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class TopProvider:
     context_length: int | None = None
     max_completion_tokens: int | None = None
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class PerRequestLimits:
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class Reasoning:
     mandatory: bool | None = None
     supported_efforts: list[str] | None = None
     default_effort: str | None = None
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class Model:
     id: str
     name: str | None = None
