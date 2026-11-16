@@ -54,11 +54,10 @@ def main(argv: list[str] | None = None) -> None:
         }
     )
     print(f"Loading {models_url}… ", end="", flush=True)
-    with httpx.stream("GET", models_url, headers=request_headers) as r:
-        r.raise_for_status()
-        models_json = r.text
+    r = httpx.get(models_url, headers=request_headers)
+    r.raise_for_status()
     models = dacite.from_dict(
-        schema.Models, simplejson.loads(models_json, use_decimal=True)
+        schema.Models, simplejson.loads(r.text, use_decimal=True)
     )
     print(
         f"{len(models.data)} models loaded."
